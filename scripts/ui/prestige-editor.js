@@ -174,7 +174,7 @@ export function prestigeActions(app) {
     },
     prestigeExport: () => {
       const data = JSON.stringify({ module: MOD, prestigeReqs: getCustom() }, null, 1);
-      foundry.utils.saveDataToFile(data, "application/json", "aam-prestige-requirements.json");
+      (foundry.utils.saveDataToFile ?? globalThis.saveDataToFile)(data, "application/json", "aam-prestige-requirements.json");
     },
     prestigeImport: () => {
       const input = document.createElement("input");

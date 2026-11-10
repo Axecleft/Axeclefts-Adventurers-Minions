@@ -10,7 +10,7 @@
  *   - D35E changes the variant makes (+2 on a skill), from the class level it gives them;
  *   - flags.axeclefts-adventurers-minions.variant: { uuid, base, key } (Edit finds the variant again by it).
  */
-import { MOD, flagsOf } from "./catalog.js";
+import { MOD, flagsOf, setSource } from "./catalog.js";
 import { grantedFeat } from "../core/plan.js";
 import { createTag } from "./extras.js";
 import { parseVariant, loses, trimLost, chosenFeatures, featureOptionsFor, styleGrants, optionFeats } from "../core/variants.js";
@@ -140,7 +140,7 @@ export async function syncCombatStyles(actor, plan, cat, d) {
     const doc = feat ? await fromUuid(feat.uuid).catch(() => null) : null;
     if (!doc) continue;
     const fd = doc.toObject(); delete fd._id;
-    if (doc.pack) foundry.utils.setProperty(fd, "_stats.compendiumSource", doc.uuid);
+    if (doc.pack) setSource(fd, doc.uuid);
     foundry.utils.setProperty(fd, `flags.${MOD}.optionFeat`, w);
     add.push(fd);
   }
@@ -155,7 +155,7 @@ export async function variantClassData(uuid, cat) {
   if (!doc) throw new Error(t("Couldn't find {uuid}.", { uuid: p.base }));
   const data = doc.toObject();
   delete data._id;
-  foundry.utils.setProperty(data, "_stats.compendiumSource", null);
+  setSource(data, null);
   const v = e.variant, sys = data.system;
   const base = cat.classes.get(p.base);
   const names = new Set([doc.name, base?.en].filter(Boolean).map((n) => String(n).toLowerCase()));

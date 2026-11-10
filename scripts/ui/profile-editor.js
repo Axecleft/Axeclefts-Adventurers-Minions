@@ -161,7 +161,7 @@ export function profileActions(app) {
       await setProfiles(custom);
       done(t("Back to A&M's build."));
     },
-    profileExport: () => foundry.utils.saveDataToFile(JSON.stringify({ module: MOD, profiles: getProfiles() }, null, 1), "application/json", "aam-build-profiles.json"),
+    profileExport: () => (foundry.utils.saveDataToFile ?? globalThis.saveDataToFile)(JSON.stringify({ module: MOD, profiles: getProfiles() }, null, 1), "application/json", "aam-build-profiles.json"),
     profileImport: () => {
       const input = document.createElement("input");
       input.type = "file"; input.accept = ".json,application/json";

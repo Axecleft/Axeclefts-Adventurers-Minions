@@ -1,6 +1,8 @@
 /** A&M v2 — the window's styles (Foundry's own theme colours, like the other Axecleft tools). */
 export const STYLE = `<style>
 #axecleft-aam2 .window-content { padding: 0; overflow: hidden; display: flex; flex-direction: column; }
+/* Foundry v11 (Axecleft's Tools window stand-in): the window's body fills the window */
+#axecleft-aam2 .axecleft-v11-body { flex: 1 1 auto; min-height: 0; height: 100%; }
 .aam2 { display: flex; flex-direction: column; height: 100%; min-height: 0; }
 .aam2 { position: relative; }
 /* Working overlay (the look of Shared Data's "Working…" label): covers the window while it works */
@@ -43,7 +45,7 @@ export const STYLE = `<style>
 /* Start page */
 .aam2 .aam2-drop { border: 2px dashed var(--color-border-light-tertiary, #7a7971); border-radius: 6px; padding: 14px; text-align: center; margin: 8px 0; opacity: .8; }
 .aam2 .aam2-edit { margin: 0 0 6px; }
-.aam2 .aam2-start { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 10px 0; }
+.aam2 .aam2-start { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin: 10px 0; }
 .aam2 .aam2-start button { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 18px 10px; height: auto; line-height: 1.3; white-space: normal; }
 .aam2 .aam2-start button i { font-size: 2.2em; }
 .aam2 .aam2-prq { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 0 10px; }

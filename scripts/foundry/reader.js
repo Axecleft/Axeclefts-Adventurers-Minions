@@ -11,7 +11,7 @@ import { spreadSkills, placeFeats, guessIncreases } from "../core/edit.js";
 import { profileOf } from "../core/random.js";
 import { pickable } from "../core/catalog-data.js";
 import * as R from "../core/rules.js";
-import { MOD, flagsOf } from "./catalog.js";
+import { MOD, flagsOf, sourceOf, skillLabel } from "./catalog.js";
 import { planFromFlags, baseAbilities } from "./builder.js";
 import { createTag } from "./extras.js";
 import { specKind } from "../core/spells.js";
@@ -20,7 +20,6 @@ import { ensureGestalt, isGestalt } from "../core/gestalt.js";
 const A = () => globalThis.AxecleftTools;
 const same = (a, b) => String(a ?? "").trim().toLowerCase() === String(b ?? "").trim().toLowerCase();
 const english = (doc) => { try { return A()?.enName?.(doc) || doc.flags?.world?.axecleftEn || doc.name; } catch (e) { return doc.flags?.world?.axecleftEn || doc.name; } };
-const sourceOf = (doc) => doc?._stats?.compendiumSource ?? doc?.flags?.core?.sourceId ?? null;
 
 /** The catalog entry an item on the actor came from: by its compendium source, else by its English name (D35E's first). */
 function match(map, doc) {
@@ -47,8 +46,8 @@ function featChoice(entry, doc) {
   }
   if (entry?.choice?.kind === "skill") {
     const c = (doc.system?.changes ?? [])[entry.choice.change];
-    const v = Array.isArray(c) ? c[2] : c?.subTarget;
-    if (v) return { value: v, label: v };
+    const v = String((Array.isArray(c) ? c[2] : c?.subTarget) ?? "").replace(/^skill\./, "");
+    if (v) return { value: v, label: skillLabel(v) };
   }
   // "Weapon Focus (Longsword)": the option named in brackets
   const m = String(doc.name).match(/\(([^)]+)\)\s*$/);

@@ -6,7 +6,7 @@ import { spellEntry } from "../core/catalog-data.js";
 import { castingKind, listName, specFor } from "../core/spells.js";
 import { gearPrice, gearLabel, wealthFor, startingGold, tradeInValue } from "../core/gear.js";
 import { nameKey, proficiencies, slotOf, canUse, ammoFits, effectiveBonus, compareArms, focusWeapons, isPsionicCharacter, intelligentOk, alignedOk } from "../core/arms.js";
-import { MOD } from "./catalog.js";
+import { MOD, setSource } from "./catalog.js";
 import { gestaltCasters } from "./gestalt.js";
 
 const A = () => globalThis.AxecleftTools;
@@ -173,7 +173,7 @@ export async function applySpells(actor, plan, cat, d, { edit = false, classIds 
       const doc = docs.get(s.uuid);
       if (!doc) continue;
       const data = doc.toObject(); delete data._id;
-      if (doc.pack) foundry.utils.setProperty(data, "_stats.compendiumSource", doc.uuid);
+      if (doc.pack) setSource(data, doc.uuid);
       foundry.utils.setProperty(data, "system.spellbook", key);
       foundry.utils.setProperty(data, "system.level", s.level);
       if (arcaneDomain && s.domain) foundry.utils.setProperty(data, "system.clOffset", (Number(data.system?.clOffset) || 0) + 1);
@@ -246,7 +246,7 @@ async function applySpecs(actor, plan, cat, d, { edit = false } = {}) {
     if (!doc && !w.entry.arcane) continue;
     const data = doc ? doc.toObject() : await arcaneDomainItem(w.entry, cat);
     delete data._id;
-    if (doc.pack) foundry.utils.setProperty(data, "_stats.compendiumSource", doc.uuid);
+    if (doc.pack) setSource(data, doc.uuid);
     if (w.forbidden != null) foundry.utils.setProperty(data, "system.spellSpecializationForbiddenNames", w.forbidden);
     if (w.spontaneous && w.entry.arcane) foundry.utils.setProperty(data, "system.description.value", `<p><strong>${t("Spontaneous domain wizard")}:</strong> ${t("one more spell a day of each spell level the wizard casts, for its domain spells only (instead of the domain slot). D35E doesn't check it: keep that extra spell for the domain spells.")}</p>${data.system?.description?.value ?? ""}`);
     else if (w.spontaneous) foundry.utils.setProperty(data, "system.description.value", `<p><strong>${t("Spontaneous specialist")}:</strong> ${t("one more spell a day of each spell level the wizard casts, for spells of this school only (instead of the school slot). D35E doesn't check the school: keep that extra spell for this school's spells.")}</p>${data.system?.description?.value ?? ""}`);
@@ -391,7 +391,7 @@ async function gearItem(g, extras, size) {
   const doc = ref ? await fromUuid(ref.uuid).catch(() => null) : null;
   if (!doc) return null;
   const data = doc.toObject(); delete data._id;
-  if (doc.pack) foundry.utils.setProperty(data, "_stats.compendiumSource", doc.uuid);
+  if (doc.pack) setSource(data, doc.uuid);
   if (g.kind !== "item" && g.kind !== "ammo" && (g.masterwork || g.bonus)) {
     foundry.utils.setProperty(data, "system.masterwork", true);
     if (g.bonus) { if (g.kind === "weapon") foundry.utils.setProperty(data, "system.enh", g.bonus); else foundry.utils.setProperty(data, "system.armor.enh", g.bonus); }

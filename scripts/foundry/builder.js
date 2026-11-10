@@ -8,7 +8,7 @@
 import { syncXpTrait } from "./xp.js";
 import { derive } from "../core/plan.js";
 import * as R from "../core/rules.js";
-import { MOD, flagsOf } from "./catalog.js";
+import { MOD, flagsOf, sourceOf, setSource, skillTarget } from "./catalog.js";
 import { applySpells, applyGear } from "./extras.js";
 import { gestaltClassData, casterCopyData, gestaltCasters, psionicComponentData } from "./gestalt.js";
 import { variantClassData, applySpontaneous, applyFeatureOptions, syncCombatStyles } from "./variants.js";
@@ -51,14 +51,14 @@ async function featData(entry, choice) {
   if (!doc) throw new Error(t("Couldn't find the feat {name}.", { name: entry.name }));
   const data = doc.toObject();
   delete data._id;
-  if (doc.pack) foundry.utils.setProperty(data, "_stats.compendiumSource", doc.uuid);
+  if (doc.pack) setSource(data, doc.uuid);
   if (choice?.value && entry.choice?.kind === "custom") {
     foundry.utils.setProperty(data, `system.customAttributes.${entry.choice.attr}.value`, choice.value);
     data.name = choiceName(entry, choice);
   } else if (choice?.value && entry.choice?.kind === "skill") {
     const ch = foundry.utils.deepClone(data.system.changes ?? []);
-    const c = ch[entry.choice.change];
-    if (Array.isArray(c)) c[2] = choice.value; else if (c) c.subTarget = choice.value;
+    const c = ch[entry.choice.change], target = skillTarget(choice.value) || choice.value; // D35E's change target is "skill.hid"
+    if (Array.isArray(c)) c[2] = target; else if (c) c.subTarget = target;
     data.system.changes = ch;
     data.name = choiceName(entry, choice);
   } else if (choice?.value && entry.choice?.kind === "skills") {
@@ -73,7 +73,7 @@ async function itemData(uuid, patch = {}) {
   if (!doc) throw new Error(t("Couldn't find {uuid}.", { uuid }));
   const data = doc.toObject();
   delete data._id;
-  if (doc.pack) foundry.utils.setProperty(data, "_stats.compendiumSource", doc.uuid);
+  if (doc.pack) setSource(data, doc.uuid);
   for (const [k, v] of Object.entries(patch)) foundry.utils.setProperty(data, k, v);
   return data;
 }
@@ -234,7 +234,7 @@ export async function applyToActor(actor, plan, cat, d = derive(plan, cat)) {
   const created = classItems.length ? await actor.createEmbeddedDocuments("Item", classItems) : [];
   // Which item is which class: gestalt classes and level-0 casting classes by A&M's flags (the order Foundry returns
   // new items in isn't always the order asked), the others in order
-  const flagged = (u) => created.find((it) => flagsOf(it)?.gestalt?.key === u || flagsOf(it)?.gestaltCaster?.uuid === u) ?? created.find((it) => !flagsOf(it)?.gestaltCaster && it._stats?.compendiumSource === u);
+  const flagged = (u) => created.find((it) => flagsOf(it)?.gestalt?.key === u || flagsOf(it)?.gestaltCaster?.uuid === u) ?? created.find((it) => !flagsOf(it)?.gestaltCaster && sourceOf(it) === u);
   const classIds = new Map([...order.map((c) => c.uuid), ...needsCopy].map((u, i) => [u, (flagged(u) ?? created[i])?.id]));
   await applyPsionicComponents(actor, plan, cat, bonus);
   // Level records: D35E works out class levels, class HP and skill ranks from them

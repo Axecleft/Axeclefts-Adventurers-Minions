@@ -21,11 +21,14 @@ export const canCreate = () => !!game.user?.isGM || !!game.user?.can?.("ACTOR_CR
 /** This user can build new actors (themselves, or through the GM). */
 export const canBuild = () => canCreate() || relayOn();
 
+/** Foundry's Folder document class (on v11 a global name, not a property of globalThis). */
+const FolderCls = () => CONFIG.Folder?.documentClass ?? (typeof Folder !== "undefined" ? Folder : globalThis.Folder);
+
 /** The folder "A&M backups" (made when missing, by whoever can). */
 export async function backupFolder() {
   const name = t("A&M backups");
   let folder = game.folders?.find?.((f) => f.type === "Actor" && f.name === name) ?? null;
-  if (!folder && globalThis.Folder?.create) { try { folder = await Folder.create({ name, type: "Actor" }); } catch (e) { folder = null; } }
+  if (!folder && FolderCls()?.create) { try { folder = await FolderCls().create({ name, type: "Actor" }); } catch (e) { folder = null; } }
   return folder;
 }
 

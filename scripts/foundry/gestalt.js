@@ -13,7 +13,7 @@
  *   and as many psionic bonus manifester levels, which A&M spends on the class's spellbook.
  */
 import { partsOf, levelMap, isGestalt } from "../core/gestalt.js";
-import { MOD, currentCatalog } from "./catalog.js";
+import { MOD, currentCatalog, setSource } from "./catalog.js";
 import { isVariant } from "../core/variants.js";
 import { variantClassData, applySpontaneous } from "./variants.js";
 import { createTag } from "./extras.js";
@@ -101,7 +101,7 @@ export async function gestaltClassData(key, plan, cat) {
   const link = (part) => (part.doc.uuid ? `@UUID[${part.doc.uuid}]{${part.doc.name}}` : part.doc.name);
   const data = foundry.utils.deepClone(A.data);
   data.name = name;
-  if (A.doc.pack) foundry.utils.setProperty(data, "_stats.compendiumSource", null);
+  if (A.doc.pack) setSource(data, null);
   const sys = data.system;
   Object.assign(sys, {
     classType: ea?.kind === "prestige" || eb?.kind === "prestige" ? "prestige" : "base",
@@ -135,7 +135,7 @@ export async function gestaltClassData(key, plan, cat) {
 /** A casting class at level 0: its spell table and casting ability only. */
 export async function casterCopyData(uuid) {
   const { doc, data } = await docData(uuid);
-  if (doc.pack) foundry.utils.setProperty(data, "_stats.compendiumSource", doc.uuid);
+  if (doc.pack) setSource(data, doc.uuid);
   const s = data.system;
   Object.assign(s, {
     levels: 0, hp: 0, bab: "low", skillsPerLevel: 0, classSkills: {}, automaticFeatures: false, addedAbilities: [], changes: [],
