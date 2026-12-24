@@ -2844,5 +2844,17 @@
  "Enhanced undead: undead it creates get +4 Str and Dex and +2 hp per HD (instead of the specialty spell)": "",
  "Enhance attribute 1/day (+1 per five levels): +2 enhancement bonus to one ability for 1 minute a level (swift action) (instead of a familiar)": "",
  "Spell versatility: one spell (any school) treated as transmutation, one more every five levels (instead of wizard bonus feats)": "",
- "Transmutable memory 1/day: swap prepared spell levels up to half the class level (instead of the specialty spell)": ""
+ "Transmutable memory 1/day: swap prepared spell levels up to half the class level (instead of the specialty spell)": "",
+ "__ Fixed creatures (random encounters)": "",
+ "Prefer your own creatures": "",
+ "Random encounters: a creature of this world or of your creature compendiums (Shared Data…) with the same name as an SRD creature takes its place, with the same chance to be rolled, and it is the one imported. Off: both are offered. To leave a creature out, add it to the Disabled Entries page (list: creatures).": "",
+ "Include your creature compendiums": "",
+ "The creatures with a CR in the Actor compendiums of your modules and world (Shared Data…). One with the same name as an SRD creature takes its place (Prefer your own creatures, in A&M's settings).": "",
+ "Creatures (random encounters)": "",
+ "Built on your own {name} ({from}).": "",
+ "__ Prefer your own creatures, safer edits (1.x.4.1)": "",
+ "Can't apply: {list} would lose their levels. D35E's level-up progression gives a class only the levels in its records, and A&M doesn't know this class. Add it to a compendium A&M reads, or remove it from the actor, then edit again.": "",
+ "D35E's level records don't match this actor's class levels (a level without a class, or a class item changed by hand), so the order of its levels is A&M's best guess. Check Classes and levels before applying.": "",
+ "Not in the level progression, so left on the actor as they are: {list} (racial Hit Dice, templates and minion classes that D35E's level records don't include).": "",
+ "nothing was changed: {list} would lose their levels, because A&M doesn't know the class and D35E's level-up progression gives a class only the levels in its records. Add the class to a compendium A&M reads (or remove it from the actor) and edit again.": ""
 }

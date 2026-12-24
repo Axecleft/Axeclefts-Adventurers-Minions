@@ -1,4 +1,9 @@
 # Changelog
+## 1.14.4.1
+- **Creature Builder:** Rock Catching, Tremorsense and Turn Resistance are listed with the special abilities, not the feats (D35E's bestiary files them as feats). Reported by Gilgalad.
+- **Prefer your own creatures** (new setting, on by default): in random encounters and random creatures, a creature of yours (this world's NPCs, or an Actor compendium such as Shared Data's) with the same name as an SRD creature takes its place, with the same chance to be rolled, and it is the one imported. Your creatures with new names are added beside the SRD's. The encounter generator can include your compendiums' creatures, and the Disabled Entries page (list "creatures") leaves a creature out.
+- **Safer edits** (suggested by Seph): racial Hit Dice, template classes and minion classes that aren't in D35E's level records stay on the actor as they are. A&M won't apply an edit when a class it doesn't know would lose its levels (D35E's level-up progression would set it to 0), and it warns when D35E's level records don't match the class levels.
+- **Creature Builder:** its creature indexes match D35E 3.2.0's bestiary: primary and secondary natural attacks (D35E's fix #801), 17 hit point totals, Mu Spore's Hit Dice, and Improved Sunder for the Infernal and the Phaethon.
 ## 1.14.3.2
 - **Poison** (Monster Abilities compendium) has an **Apply Poison** action that puts D35E's *Poisoned* common buff on the target.
 - French: "Gains" is now *Acquis*. Spotted by Gilgalad.
